@@ -1,7 +1,6 @@
 ---
 import Sub from '../layouts/Sub.astro';
 import { team } from '../data/team';
-import { voices } from '../data/voices';
 
 // Texts from https://accuratus-treuhand.ch/über-uns
 const values = ['zuverlässig', 'effizient', 'diskret', 'fachlich einwandfrei'];
@@ -82,20 +81,6 @@ const values = ['zuverlässig', 'effizient', 'diskret', 'fachlich einwandfrei'];
       </div>
     </div>
   </section>
-
-  <section class="sec" aria-labelledby="voices-title">
-    <div class="wrap">
-      <h2 id="voices-title">Das sagen unsere Kundinnen und Kunden</h2>
-      <div class="facets">
-        {voices.map((q) => (
-          <figure class="pull pull--small">
-            <blockquote><p>«{q.quote}»</p></blockquote>
-            <figcaption><strong>{q.name}</strong> <a href={q.href} target="_blank" rel="noopener">{q.org}</a></figcaption>
-          </figure>
-        ))}
-      </div>
-    </div>
-  </section>
 </Sub>
 
 <style>
@@ -129,6 +114,4 @@ const values = ['zuverlässig', 'effizient', 'diskret', 'fachlich einwandfrei'];
   @media (min-width: 900px) {
     .members { grid-template-columns: 1fr 1fr; }
   }
-
-  .pull--small blockquote p { font-size: var(--step-1); }
 </style>

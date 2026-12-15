@@ -1,6 +1,5 @@
 ---
 import Sub from '../layouts/Sub.astro';
-import { voice } from '../data/voices';
 import { url } from '../lib/url';
 
 // Texts from https://accuratus-treuhand.ch/leistungen
@@ -33,7 +32,6 @@ const services = [
     link: 'Mehr zu Online-Treuhand',
   },
 ];
-const quotes = [voice('Beat Eschmann'), voice('Bea Ribaux')];
 ---
 <Sub
   title="Leistungen"
@@ -61,15 +59,4 @@ const quotes = [voice('Beat Eschmann'), voice('Bea Ribaux')];
       </div>
     </section>
   ))}
-
-  <section class="wrap sec" aria-label="Kundenstimmen">
-    <div class="facets">
-      {quotes.map((q) => (
-        <figure class="pull">
-          <blockquote><p>«{q.quote}»</p></blockquote>
-          <figcaption><strong>{q.name}</strong> <a href={q.href} target="_blank" rel="noopener">{q.org}</a></figcaption>
-        </figure>
-      ))}
-    </div>
-  </section>
 </Sub>

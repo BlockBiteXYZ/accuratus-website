@@ -1,6 +1,5 @@
 ---
 import Sub from '../layouts/Sub.astro';
-import { voice } from '../data/voices';
 
 // Texts from https://accuratus-treuhand.ch/steuerberatung
 const facets = [
@@ -37,7 +36,6 @@ const items = [
   'Mehrwertsteuerberatung',
   'Straflose Selbstanzeigen',
 ];
-const q = voice('Bea Ribaux');
 ---
 <Sub
   title="Steuerberatung"
@@ -103,12 +101,5 @@ const q = voice('Bea Ribaux');
         {items.map((i) => <li>{i}</li>)}
       </ul>
     </div>
-  </section>
-
-  <section class="wrap sec" aria-label="Kundenstimme">
-    <figure class="pull">
-      <blockquote><p>«{q.quote}»</p></blockquote>
-      <figcaption><strong>{q.name}</strong> <a href={q.href} target="_blank" rel="noopener">{q.org}</a></figcaption>
-    </figure>
   </section>
 </Sub>

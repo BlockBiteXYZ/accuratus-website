@@ -53,7 +53,7 @@ const logins = [
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero__inner">
         <div class="hero__copy">
-          <h1 id="hero-title">Ihre sensiblen Daten in sicheren Händen.</h1>
+          <h1 id="hero-title">Ihr persönlicher Partner für Treuhand, Steuern und Finanzwesen.</h1>
           <p class="hero__lead">
             Seit 2001 begleiten wir in Zürich Privatpersonen, Selbstständige und KMU bei
             Buchhaltung, Löhnen, Mehrwertsteuer und Steuern – persönlich, diskret und auf
@@ -106,7 +106,7 @@ const logins = [
               <ul class="ticker__list" aria-hidden={dup ? 'true' : undefined}>
                 {voices.map((v) => (
                   <li class="voice">
-                    <blockquote><p>«{v.short}»</p></blockquote>
+                    <blockquote><p>«{v.quote}»</p></blockquote>
                     <p class="voice__who"><strong>{v.name}</strong> {v.org}</p>
                   </li>
                 ))}
@@ -120,7 +120,7 @@ const logins = [
     <!-- Intro / for whom -->
     <section class="intro wrap" aria-labelledby="intro-title">
       <div>
-        <h2 id="intro-title">Geben Sie uns die Möglichkeit zu beweisen, dass wir Ihr Vertrauen verdient haben.</h2>
+        <h2 id="intro-title">Sorgfalt ist bei uns kein Versprechen, sondern Gewohnheit.</h2>
         <dl class="lexicon">
           <dt><span class="lexicon__word">ac·cu·rā·tus</span> <span class="lexicon__gram">lat., Adjektiv</span></dt>
           <dd>sorgfältig, genau, mit Bedacht ausgeführt.</dd>
@@ -192,7 +192,7 @@ const logins = [
       <p>
         Accuratus-Treuhand ist Mitglied von
         <a href="https://www.treuhandsuisse.ch/" target="_blank" rel="noopener">TREUHAND|SUISSE</a>,
-        dem Schweizerischen Treuhänderverband, bexio Gold Partner und zertifizierter
+        dem Schweizerischen Treuhänderverband, bexio Partner und zertifizierter
         AbaWeb-Anbieter.
       </p>
     </section>
@@ -255,11 +255,12 @@ const logins = [
   .hero__inner { display: grid; grid-template-columns: minmax(0, 1fr); }
   .hero__copy { padding-block: clamp(3rem, 8vw, 6.5rem) clamp(3rem, 6vw, 5rem); }
   .hero h1 {
-    font-size: var(--step-4);
+    font-size: clamp(2.4rem, 1.3rem + 3.4vw, 4.4rem);  /* a touch below --step-4: the headline is long */
     font-weight: 800;
-    letter-spacing: -0.045em;
-    line-height: 0.95;
-    max-width: 13ch;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+    max-width: 16ch;
+    hyphens: auto;
   }
   .hero__lead { font-size: var(--step-1); line-height: 1.45; max-width: 38ch; margin-top: 1.75rem; color: var(--grafit); }
   .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
@@ -390,7 +391,7 @@ const logins = [
   .login__inner { display: grid; gap: 2.5rem; }
   .login h2 { font-size: var(--step-3); max-width: 16ch; }
   .login__text { margin-top: 1.25rem; color: rgb(255 255 255 / 0.75); max-width: 40ch; }
-  .login__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: rgb(255 255 255 / 0.15); border: 1px solid rgb(255 255 255 / 0.15); }
+  .login__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: rgb(255 255 255 / 0.4); border: 1px solid rgb(255 255 255 / 0.4); }
   .login__list a {
     display: grid; gap: 0.2rem; padding: 1.25rem 1.5rem;
     background: var(--tinte); text-decoration: none;

@@ -45,17 +45,6 @@
 .checklist li { padding: 0.9rem 0; border-top: 1px solid rgb(16 28 69 / 0.18); }
 @media (min-width: 760px) { .checklist { grid-template-columns: 1fr 1fr; } }
 
-/* Testimonial */
-.pull { margin: 0; max-width: 46rem; }
-.pull blockquote { margin: 0; }
-.pull blockquote p {
-  font-family: var(--serif); font-style: italic; font-size: var(--step-2); line-height: 1.35;
-  text-indent: -0.4em;  /* hang the opening guillemet */
-}
-.pull figcaption { margin-top: 1.25rem; font-size: var(--step--1); color: var(--grafit); }
-.pull figcaption strong { color: var(--tinte); margin-right: 0.35em; }
-.pull figcaption a { color: inherit; }
-
 /* Legal text (Markdown) */
 .legal { max-width: 70ch; }
 .legal h2 { font-size: var(--step-1); max-width: none; margin-top: 2.5rem; }

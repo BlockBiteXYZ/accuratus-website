@@ -18,11 +18,26 @@ const nav = [
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => path.startsWith(href);
 
+// Dropdown under "Leistungen", as on the original site. `icon` = SVG path data (24px grid, stroked).
 const services = [
-  { label: 'Finanz- und Rechnungswesen', href: url('/finanz-und-rechnungswesen/') },
-  { label: 'Steuerberatung', href: url('/steuerberatung/') },
-  { label: 'Online-/Web-Treuhand', href: url('/online-web-treuhand/') },
+  {
+    label: 'Finanz- und Rechnungswesen',
+    href: url('/finanz-und-rechnungswesen/'),
+    icon: 'M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Zm0 0v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7m-16 5v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5',
+  },
+  {
+    label: 'Steuerberatung',
+    href: url('/steuerberatung/'),
+    icon: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',
+  },
+  {
+    label: 'Online-/Web-Treuhand',
+    href: url('/online-web-treuhand/'),
+    icon: 'M5 5h14v10H5zM2 19h20',
+  },
 ];
+// On the service detail pages "Leistungen" is marked as the current section.
+const inServices = [url('/leistungen/'), ...services.map((s) => s.href)].some((h) => path.startsWith(h));
 ---
 <!doctype html>
 <html lang="de-CH">
@@ -42,8 +57,22 @@ const services = [
         </a>
         <nav aria-label="Hauptnavigation">
           <ul class="nav">
-            {nav.map((n) => (
-              <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>
+            {nav.map((n, i) => (
+              <li class:list={{ nav__sub: i === 0 }}>
+                <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : i === 0 && inServices ? 'true' : undefined}>{n.label}</a>
+                {i === 0 && (
+                  <ul class="dropdown">
+                    {services.map((s) => (
+                      <li>
+                        <a href={s.href} aria-current={path.startsWith(s.href) ? 'page' : undefined}>
+                          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d={s.icon} /></svg>
+                          {s.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
             ))}
           </ul>
         </nav>
@@ -98,7 +127,36 @@ const services = [
   .skip:focus { top: 1rem; }
 
   /* Header */
-  .top { background: var(--papier); color: var(--tinte); }
+  .top { position: relative; z-index: 5; background: var(--papier); color: var(--tinte); }
+
+  /* Leistungen dropdown: opens on hover or keyboard focus */
+  .nav__sub { position: relative; }
+  .dropdown {
+    position: absolute; left: -1rem; top: 100%;
+    margin: 0.6rem 0 0; padding: 0.4rem; list-style: none;
+    background: #fff; border: 1px solid rgb(16 28 69 / 0.12); border-radius: 0.75rem;
+    box-shadow: 0 14px 30px -14px rgb(16 28 69 / 0.35);
+    opacity: 0; visibility: hidden; translate: 0 -0.25rem;
+    transition: opacity 0.15s, translate 0.15s, visibility 0s linear 0.15s;
+  }
+  .dropdown::before { content: ''; position: absolute; inset: -0.7rem 0 100%; }  /* bridges the gap so hover isn't lost */
+  .nav__sub:hover .dropdown,
+  .nav__sub:focus-within .dropdown {
+    opacity: 1; visibility: visible; translate: 0;
+    transition: opacity 0.15s, translate 0.15s;
+  }
+  /* `.nav .dropdown` outranks the main-menu link rules (underline on hover/current) */
+  .nav .dropdown a {
+    display: flex; align-items: center; gap: 0.65rem; white-space: nowrap;
+    padding: 0.6rem 0.75rem; border-radius: 0.5rem;
+    font-size: var(--step--1); font-weight: 600; color: var(--tinte); text-decoration: none;
+  }
+  .nav .dropdown a:hover { background: var(--nebel); }
+  .nav .dropdown a[aria-current] { color: var(--blau); }
+  .dropdown svg { flex: none; color: var(--blau); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  @media (hover: none) {
+    .dropdown { display: none; }  /* touch: tapping Leistungen opens the overview page */
+  }
   .top__bar {
     display: flex; align-items: center; gap: 2rem;
     padding-block: 1.1rem;
