@@ -344,22 +344,26 @@ const voices = [
   .skip:focus { top: 1rem; }
 
   /* Header */
-  .top { background: var(--blau); color: #fff; }
+  .top { background: var(--papier); color: var(--tinte); }
   .top__bar {
     display: flex; align-items: center; gap: 2rem;
     padding-block: 1.1rem;
-    border-bottom: 1px solid rgb(255 255 255 / 0.18);
+    border-bottom: 1px solid rgb(16 28 69 / 0.12);
   }
   .mark { text-decoration: none; font-size: 1.35rem; letter-spacing: -0.03em; line-height: 1; }
-  .mark__a { font-weight: 800; }
+  .mark__a { font-weight: 800; color: var(--blau); }
   .mark__t { font-weight: 400; opacity: 0.75; margin-left: 0.2em; }
   .nav { display: flex; gap: 1.75rem; list-style: none; margin: 0 0 0 auto; padding: 0; }
   .nav a, .top__tel { text-decoration: none; font-weight: 500; }
   .nav a:hover, .top__tel:hover { text-decoration: underline; text-underline-offset: 0.3em; }
-  .top__tel { white-space: nowrap; font-variant-numeric: tabular-nums; padding-left: 1.75rem; border-left: 1px solid rgb(255 255 255 / 0.3); }
+  .top__tel { white-space: nowrap; font-variant-numeric: tabular-nums; padding-left: 1.75rem; border-left: 1px solid rgb(16 28 69 / 0.2); }
 
-  /* Hero */
-  .hero { background: var(--blau); color: #fff; overflow: hidden; }
+  /* Hero: light ground, blue kept for accents only (client found full blue overwhelming) */
+  .hero { background: var(--papier); color: var(--tinte); overflow: hidden; }
+  .hero .btn--solid { background: var(--blau); border-color: var(--blau); color: #fff; }
+  .hero .btn--solid:hover { background: var(--blau-tief); border-color: var(--blau-tief); }
+  .hero .btn--ghost { color: var(--blau); }
+  .hero .btn--ghost:hover { background: var(--nebel); }
   .hero__inner { display: grid; grid-template-columns: minmax(0, 1fr); }
   .hero__copy { padding-block: clamp(3rem, 8vw, 6.5rem) clamp(3rem, 6vw, 5rem); }
   .hero h1 {
@@ -369,7 +373,7 @@ const voices = [
     line-height: 0.95;
     max-width: 13ch;
   }
-  .hero__lead { font-size: var(--step-1); line-height: 1.45; max-width: 38ch; margin-top: 1.75rem; color: rgb(255 255 255 / 0.88); }
+  .hero__lead { font-size: var(--step-1); line-height: 1.45; max-width: 38ch; margin-top: 1.75rem; color: var(--grafit); }
   .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
 
   /* Team: portrait on white (the photos were shot on white, so their soft edges vanish);
@@ -377,10 +381,11 @@ const voices = [
   .people {
     display: grid; grid-template-columns: minmax(0, 1fr); align-content: end;
     gap: clamp(1.5rem, 3vw, 2.5rem);
-    /* white card inset in the blue hero, so it never butts against the nav or the ticker */
+    /* white card inset in the hero, so it never butts against the nav or the ticker */
     container-type: inline-size;  /* longhands: Astro's CSS pipeline drops the `container` shorthand */
     container-name: people;
     background: #fff; color: var(--tinte);
+    box-shadow: 0 0 0 1px rgb(16 28 69 / 0.08);
     border-radius: clamp(1.25rem, 2.5vw, 2rem);
     overflow: hidden;
     padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem) 0;
@@ -512,15 +517,15 @@ const voices = [
   }
 
   /* Voices ticker (bottom of hero) */
-  .ticker { border-top: 1px solid rgb(255 255 255 / 0.18); padding-block: 1.75rem 2.25rem; }
+  .ticker { border-top: 1px solid rgb(16 28 69 / 0.12); padding-block: 1.75rem 2.25rem; }
   .ticker__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-  .ticker h2 { font-size: var(--step--1); font-weight: 500; letter-spacing: 0; color: rgb(255 255 255 / 0.75); }
+  .ticker h2 { font-size: var(--step--1); font-weight: 500; letter-spacing: 0; color: var(--grafit); }
   .ticker__toggle {
-    flex: none; font: 500 var(--step--1) / 1 var(--sans); color: #fff;
-    background: none; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 999px;
+    flex: none; font: 500 var(--step--1) / 1 var(--sans); color: var(--tinte);
+    background: none; border: 1px solid rgb(16 28 69 / 0.25); border-radius: 999px;
     padding: 0.45rem 0.9rem; cursor: pointer;
   }
-  .ticker__toggle:hover { border-color: #fff; }
+  .ticker__toggle:hover { border-color: var(--tinte); }
   .ticker__viewport {
     margin-top: 1.25rem; overflow: hidden;
     mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
@@ -534,12 +539,12 @@ const voices = [
   .voice {
     width: min(80vw, 26rem);
     display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
-    padding-left: 1.25rem; border-left: 2px solid rgb(255 255 255 / 0.35);
+    padding-left: 1.25rem; border-left: 2px solid var(--blau);
   }
   .voice blockquote { margin: 0; }
   .voice blockquote p { font-family: var(--serif); font-style: italic; font-size: 1.1rem; line-height: 1.5; }
-  .voice__who { font-size: var(--step--1); color: rgb(255 255 255 / 0.7); }
-  .voice__who strong { color: #fff; font-weight: 600; margin-right: 0.35em; }
+  .voice__who { font-size: var(--step--1); color: var(--grafit); }
+  .voice__who strong { color: var(--tinte); font-weight: 600; margin-right: 0.35em; }
   @media (prefers-reduced-motion: reduce) {
     .ticker__toggle { display: none; }
     .ticker__viewport { overflow-x: auto; mask-image: none; }
