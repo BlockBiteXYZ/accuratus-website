@@ -1,0 +1,596 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Cutouts from the old site; their bottom ~30px holds a baked-in caption that CSS crops away.
+// `face` = background-position that centres the face in a round avatar (see .person-pick__face).
+// Site lives under a sub-path on GitHub Pages, so prefix public assets and internal links.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const team = [
+  { name: 'Theo Herger', role: 'Geschäftsführer', src: `${base}/team/theo-header-slider.png`, face: '35% 14%' },
+  { name: 'Andrea Jenzer', role: 'Mandatsleiterin', src: `${base}/team/andrea-header-slider.png`, face: '41% 30%' },
+  { name: 'Rupa Herger', role: 'HR-Spezialistin', src: `${base}/team/rupa-header-slider.png`, face: '35% 4%' },
+  { name: 'Kerstin Möri', role: 'Mandatsleiterin', src: `${base}/team/kerstin-moeri-header-slider.png`, face: '50% 12%' },
+];
+
+const audiences = [
+  { who: 'Privatpersonen', what: 'Steuererklärung, Liegenschaften, Vorsorge und Vermögen – einmalig oder jedes Jahr.' },
+  { who: 'Selbstständige', what: 'Buchhaltung, MWST und Steuern, damit Sie sich auf Ihr Handwerk konzentrieren können.' },
+  { who: 'KMU und Start-ups', what: 'Von der Gründung über die laufende Buchführung bis zum Jahresabschluss.' },
+];
+
+const services = [
+  {
+    id: 'rechnungswesen',
+    title: 'Finanz- und Rechnungswesen',
+    lead: 'Bei Buchhaltung, Lohn und MWST Unterstützung gesucht? Das ist unsere Kernkompetenz.',
+    items: ['Buchführung', 'Lohnbuchhaltung', 'MWST-Abrechnung', 'Jahresabschluss'],
+    link: 'Mehr zu Finanz- und Rechnungswesen',
+  },
+  {
+    id: 'steuern',
+    title: 'Steuerberatung',
+    lead: 'Machen Sie in Sachen Steuern keine Experimente. Wir kennen uns aus.',
+    items: ['Steuererklärungen', 'Vertretung gegenüber den Behörden'],
+    link: 'Mehr zu Steuerberatung',
+  },
+  {
+    id: 'online',
+    title: 'Online-/Web-Treuhand',
+    lead: 'Buchhaltungssoftware in der Cloud nutzen. Einfach gemacht.',
+    items: ['Abacus (AbaWeb)', 'AbaNinja', 'bexio'],
+    link: 'Mehr zu Online-Treuhand',
+  },
+];
+
+const logins = [
+  { name: 'Abacus-Cloud', note: 'Ihr Mandanten-Server bei Accuratus', href: 'https://abacus.accuratus-treuhand.ch/' },
+  { name: 'AbaNinja', note: 'Rechnungen und Buchhaltung', href: 'https://app.abaninja.ch/login?lang=de' },
+  { name: 'bexio', note: 'Business-Software für KMU', href: 'https://office.bexio.com/' },
+  { name: 'Live Support', note: 'Fernwartung mit uns starten', href: 'https://www.islonline.com/ch/de/join/' },
+];
+
+const voices = [
+  {
+    quote: 'Als Steinbildhauer sind Zahlen nicht so meine Stärke. Aus diesem Grund bin ich froh, dass Accuratus für mich seit mehr als 6 Jahren die gesamte Buchhaltung erledigt.',
+    name: 'Beat Eschmann',
+    org: 'Bildhaueratelier Beat Eschmann GmbH',
+  },
+  {
+    quote: 'Theo Herger und sein Team begleiten unser Geschäft seit der Gründung. Es ist beruhigend, einen pflichtbewussten Treuhand-Partner an seiner Seite zu wissen.',
+    name: 'suter plus GmbH',
+    org: 'Architekturbüro',
+  },
+  {
+    quote: 'Als Startup-Unternehmen gibt es so vieles, woran zu denken ist. Mit Herrn Herger und seinem Team habe ich einen Vertrauenspartner gefunden.',
+    name: 'Katia Corino',
+    org: 'Corino GmbH',
+  },
+  {
+    quote: 'Geldangelegenheiten & Treuhand sind Vertrauenssache – und mein Vertrauen hat Herr Herger bereits beim ersten Kontakt gewonnen.',
+    name: 'Maurizio Tondolo',
+    org: 'tondolo one gmbh',
+  },
+  {
+    quote: 'Dank Theo Herger und seiner Accuratus-Treuhand kann ich mich auf mein Kerngeschäft konzentrieren – im Wissen, dass Buchhaltung und Steuern jeder Prüfung standhalten.',
+    name: 'Sunconnect GmbH',
+    org: 'Solaranlagen',
+  },
+];
+---
+<Base
+  title="Accuratus-Treuhand GmbH · Treuhand in Zürich"
+  description="Finanz- und Rechnungswesen, Steuerberatung und Online-Treuhand in Zürich. Seit 2001 für Privatpersonen, Selbstständige und KMU."
+>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="top">
+    <div class="wrap top__bar">
+      <a class="mark" href={`${base}/`} aria-label="Accuratus-Treuhand, Startseite">
+        <span class="mark__a">accuratus</span><span class="mark__t">treuhand</span>
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <ul class="nav">
+          <li><a href="#leistungen">Leistungen</a></li>
+          <li><a href="#team">Über uns</a></li>
+          <li><a href="#login">Kundenlogin</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+      <a class="top__tel" href="tel:+41444047016">044 404 70 16</a>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <!-- Hero: the one loud moment -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <h1 id="hero-title">Ihre sensiblen Daten in sicheren Händen.</h1>
+          <p class="hero__lead">
+            Seit 2001 begleiten wir in Zürich Privatpersonen, Selbstständige und KMU bei
+            Buchhaltung, Löhnen, Mehrwertsteuer und Steuern – persönlich, diskret und auf
+            Wunsch ganz in der Cloud.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--solid" href="mailto:mail@accuratus-treuhand.ch?subject=Erstgespr%C3%A4ch">Erstgespräch vereinbaren</a>
+            <a class="btn btn--ghost" href="#leistungen">Leistungen ansehen</a>
+          </div>
+        </div>
+
+        <div class="people" id="team">
+          <div class="people__frame">
+            {team.map((p, i) => (
+              <div class="people__slide" data-active={i === 0 ? '' : undefined}>
+                <img src={p.src} alt="" width="350" height="376" loading="eager" />
+              </div>
+            ))}
+          </div>
+          <div class="people__side">
+          <p class="people__caption" aria-live="polite">
+            <strong>{team[0].name}</strong>
+            <span>{team[0].role}</span>
+          </p>
+          <div class="people__pick" role="group" aria-label="Team-Mitglied anzeigen">
+            {team.map((p, i) => (
+              <button
+                class="person-pick"
+                type="button"
+                aria-pressed={i === 0 ? 'true' : 'false'}
+                aria-label={`${p.name}, ${p.role}`}
+              >
+                <span class="person-pick__face" style={`background-image:url('${p.src}');background-position:${p.face}`}></span>
+              </button>
+            ))}
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client voices: auto-scrolling strip; second list is a visual duplicate for the seamless loop -->
+      <div class="ticker" aria-labelledby="voices-title">
+        <div class="wrap ticker__head">
+          <h2 id="voices-title">Vom Bildhaueratelier bis zum Architekturbüro: das sagen unsere Kundinnen und Kunden.</h2>
+          <button class="ticker__toggle" type="button" aria-pressed="false">Anhalten</button>
+        </div>
+        <div class="ticker__viewport">
+          <div class="ticker__track">
+            {[false, true].map((dup) => (
+              <ul class="ticker__list" aria-hidden={dup ? 'true' : undefined}>
+                {voices.map((v) => (
+                  <li class="voice">
+                    <blockquote><p>«{v.quote}»</p></blockquote>
+                    <p class="voice__who"><strong>{v.name}</strong> {v.org}</p>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro / for whom -->
+    <section class="intro wrap" aria-labelledby="intro-title">
+      <div>
+        <h2 id="intro-title">Geben Sie uns die Möglichkeit zu beweisen, dass wir Ihr Vertrauen verdient haben.</h2>
+        <dl class="lexicon">
+          <dt><span class="lexicon__word">ac·cu·rā·tus</span> <span class="lexicon__gram">lat., Adjektiv</span></dt>
+          <dd>sorgfältig, genau, mit Bedacht ausgeführt.</dd>
+          <dd class="lexicon__note">Das steht in unserem Namen – und danach arbeiten wir seit 2001.</dd>
+        </dl>
+      </div>
+      <div class="intro__body">
+        <p>
+          Von der Lohnabrechnung bis zum Jahresabschluss: Ihre Zahlen sind bei uns in guten
+          Händen. Wir legen höchsten Wert auf Professionalität und Diskretion – ob für eine
+          einmalige Beratung oder eine langjährige Partnerschaft.
+        </p>
+        <dl class="audiences">
+          {audiences.map((a) => (
+            <div>
+              <dt>{a.who}</dt>
+              <dd>{a.what}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="leistungen" aria-labelledby="services-title">
+      <div class="wrap">
+        <h2 id="services-title" class="services__title">Was wir für Sie übernehmen</h2>
+        <div class="services__grid">
+          {services.map((s) => (
+            <article class="service" id={s.id}>
+              <h3 class="service__name">{s.title}</h3>
+              <p class="service__lead">{s.lead}</p>
+              <ul class="service__items">
+                {s.items.map((i) => <li>{i}</li>)}
+              </ul>
+              <a class="service__link" href={`#${s.id}`}>{s.link}</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Client logins -->
+    <section class="login" id="login" aria-labelledby="login-title">
+      <div class="wrap login__inner">
+        <div>
+          <h2 id="login-title">Ihre Buchhaltung, wo Sie gerade sind.</h2>
+          <p class="login__text">
+            Als Abacus-, AbaNinja- und bexio-Treuhänder arbeiten wir im selben System wie Sie.
+            Hier geht es direkt zu Ihrem Zugang.
+          </p>
+        </div>
+        <ul class="login__list">
+          {logins.map((l) => (
+            <li>
+              <a href={l.href} target="_blank" rel="noopener">
+                <span class="login__name">{l.name}</span>
+                <span class="login__note">{l.note}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Membership -->
+    <section class="seal wrap" aria-labelledby="seal-title">
+      <h2 id="seal-title">Professionalität mit Gütesiegel</h2>
+      <p>
+        Accuratus-Treuhand ist Mitglied von
+        <a href="https://www.treuhandsuisse.ch/" target="_blank" rel="noopener">TREUHAND|SUISSE</a>,
+        dem Schweizerischen Treuhänderverband, und zertifizierter Partner von bexio (Gold),
+        Abacus AbaWeb und AbaNinja.
+      </p>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="kontakt" aria-labelledby="contact-title">
+      <div class="wrap contact__inner">
+        <div class="contact__quote">
+          <p class="contact__motto">«Treue ist tätiges Vertrauen.»</p>
+          <h2 id="contact-title">Werden Sie tätig und nehmen Sie mit uns Kontakt auf.</h2>
+          <div class="contact__person">
+            <span class="contact__face" aria-hidden="true" style={`background-image:url('${team[0].src}')`}></span>
+            <p><strong>Theo Herger</strong><br />Geschäftsführer</p>
+          </div>
+        </div>
+        <div class="contact__card">
+          <address>
+            <strong>Accuratus-Treuhand GmbH</strong><br />
+            Norastrasse 7<br />
+            Postfach<br />
+            8040 Zürich
+          </address>
+          <p class="contact__lines">
+            <a href="tel:+41444047016">044 404 70 16</a><br />
+            <a href="mailto:mail@accuratus-treuhand.ch">mail@accuratus-treuhand.ch</a>
+          </p>
+          <div class="contact__actions">
+            <a class="btn btn--solid" href="mailto:mail@accuratus-treuhand.ch">E-Mail schreiben</a>
+            <a class="btn btn--ghost" href="https://www.google.ch/maps/search/Accuratus-Treuhand+GmbH,+Norastrasse+7,+Z%C3%BCrich" target="_blank" rel="noopener">Auf der Karte zeigen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p>© 2026 Accuratus-Treuhand GmbH</p>
+      <ul>
+        <li><a href={`${base}/impressum`}>Impressum</a></li>
+        <li><a href={`${base}/datenschutz`}>Datenschutzerklärung</a></li>
+      </ul>
+    </div>
+  </footer>
+</Base>
+
+<script>
+  const slides = document.querySelectorAll('.people__slide');
+  const picks = document.querySelectorAll<HTMLButtonElement>('.person-pick');
+  const people = document.querySelector('.people')!;
+  const caption = people.querySelector('.people__caption')!;
+  let current = 0;
+
+  function show(i: number) {
+    current = i;
+    slides.forEach((s, j) => s.toggleAttribute('data-active', i === j));
+    picks.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    const [name, role] = picks[i].getAttribute('aria-label')!.split(', ');
+    caption.querySelector('strong')!.textContent = name;
+    caption.querySelector('span')!.textContent = role;
+  }
+
+  // Auto-advance every 6s; pauses on hover/focus, stops after a manual pick, off for reduced motion.
+  let timer: number | undefined;
+  let held = false;
+  const start = () => {
+    if (!timer && !held) timer = window.setInterval(() => show((current + 1) % slides.length), 6000);
+  };
+  const stop = () => { clearInterval(timer); timer = undefined; };
+
+  picks.forEach((btn, i) => btn.addEventListener('click', () => { held = true; stop(); show(i); }));
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    caption.setAttribute('aria-live', 'off'); // don't announce automatic changes
+    people.addEventListener('mouseenter', stop);
+    people.addEventListener('mouseleave', start);
+    people.addEventListener('focusin', stop);
+    people.addEventListener('focusout', start);
+    picks.forEach((btn) => btn.addEventListener('click', () => caption.setAttribute('aria-live', 'polite')));
+    start();
+  }
+
+  const ticker = document.querySelector('.ticker');
+  const toggle = ticker?.querySelector<HTMLButtonElement>('.ticker__toggle');
+  toggle?.addEventListener('click', () => {
+    const paused = ticker!.classList.toggle('is-paused');
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.textContent = paused ? 'Abspielen' : 'Anhalten';
+  });
+</script>
+
+<style>
+  .skip {
+    position: absolute; left: 1rem; top: -4rem; z-index: 10;
+    background: var(--signal); color: var(--tinte); padding: 0.6rem 1rem; font-weight: 600;
+  }
+  .skip:focus { top: 1rem; }
+
+  /* Header */
+  .top { background: var(--blau); color: #fff; }
+  .top__bar {
+    display: flex; align-items: center; gap: 2rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.18);
+  }
+  .mark { text-decoration: none; font-size: 1.35rem; letter-spacing: -0.03em; line-height: 1; }
+  .mark__a { font-weight: 800; }
+  .mark__t { font-weight: 400; opacity: 0.75; margin-left: 0.2em; }
+  .nav { display: flex; gap: 1.75rem; list-style: none; margin: 0 0 0 auto; padding: 0; }
+  .nav a, .top__tel { text-decoration: none; font-weight: 500; }
+  .nav a:hover, .top__tel:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+  .top__tel { white-space: nowrap; font-variant-numeric: tabular-nums; padding-left: 1.75rem; border-left: 1px solid rgb(255 255 255 / 0.3); }
+
+  /* Hero */
+  .hero { background: var(--blau); color: #fff; overflow: hidden; }
+  .hero__inner { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .hero__copy { padding-block: clamp(3rem, 8vw, 6.5rem) clamp(3rem, 6vw, 5rem); }
+  .hero h1 {
+    font-size: var(--step-4);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    max-width: 13ch;
+  }
+  .hero__lead { font-size: var(--step-1); line-height: 1.45; max-width: 38ch; margin-top: 1.75rem; color: rgb(255 255 255 / 0.88); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
+
+  /* Team: portrait on white (the photos were shot on white, so their soft edges vanish);
+     avatars switch who is shown */
+  .people {
+    display: grid; grid-template-columns: minmax(0, 1fr); align-content: end;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    /* white card inset in the blue hero, so it never butts against the nav or the ticker */
+    container-type: inline-size;  /* longhands: Astro's CSS pipeline drops the `container` shorthand */
+    container-name: people;
+    background: #fff; color: var(--tinte);
+    border-radius: clamp(1.25rem, 2.5vw, 2rem);
+    overflow: hidden;
+    padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem) 0;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .people__frame {
+    position: relative;
+    width: min(100%, 36rem); justify-self: center;
+    aspect-ratio: 350 / 344;
+    overflow: hidden;
+  }
+  .people__slide {
+    position: absolute; inset: 0; margin: 0;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+  }
+  .people__slide[data-active] { opacity: 1; visibility: visible; transition: opacity 0.4s ease; }
+  .people__slide img {
+    /* 344/376 of the height drops the caption baked into each file */
+    position: absolute; left: 50%; top: 0;
+    height: calc(100% * 376 / 344); width: auto; max-width: none;
+    transform: translateX(-50%);
+  }
+
+  /* name + avatars sit above the portrait so the photo gets the full column width */
+  .people__side {
+    order: -1;
+    /* narrow card: avatars under the name (same for every person, so nothing jumps) */
+    display: flex; flex-direction: column; align-items: flex-start; gap: 1rem 1.5rem;
+  }
+  /* wide card: name and avatars share one row */
+  @container people (min-width: 34rem) {
+    .people__side { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  }
+  .people__caption { flex: 1 1 auto; min-width: 0; font-size: var(--step-0); color: var(--grafit); }
+  .people__caption strong {
+    display: block; white-space: nowrap;
+    font-size: clamp(1.5rem, 0.9rem + 1.3vw, 2.25rem); line-height: 1.05;
+    color: var(--tinte); letter-spacing: -0.03em;
+  }
+  .people__pick { flex: none; display: flex; gap: 0.5rem; }
+  .person-pick {
+    padding: 0; border: 0; background: none; cursor: pointer;
+    border-radius: 50%;
+  }
+  .person-pick__face {
+    display: block; width: 3rem; height: 3rem; border-radius: 50%;
+    background-color: var(--nebel); background-repeat: no-repeat; background-size: 190% auto;
+    box-shadow: 0 0 0 1px rgb(16 28 69 / 0.15);
+    filter: grayscale(1);
+    opacity: 0.65;
+    transition: opacity 0.2s, box-shadow 0.2s, filter 0.2s;
+  }
+  .person-pick:hover .person-pick__face { opacity: 1; }
+  .person-pick[aria-pressed='true'] .person-pick__face {
+    opacity: 1; filter: none;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--blau);
+  }
+
+  @media (min-width: 900px) {
+    .hero__inner { grid-template-columns: 1fr 1fr; }
+    .hero__copy { padding-right: clamp(2rem, 4vw, 4rem); align-self: center; }
+    .hero .people { margin-block: clamp(2.5rem, 5vw, 4rem); }
+  }
+
+  /* Intro */
+  .intro {
+    display: grid; gap: 2.5rem;
+    padding-block: clamp(4rem, 9vw, 7.5rem);
+  }
+  .intro h2 { font-size: var(--step-3); max-width: 20ch; }
+  .intro__body > p { font-size: var(--step-1); line-height: 1.5; max-width: 42ch; color: var(--grafit); }
+  .lexicon {
+    margin: 2.5rem 0 0; padding-top: 1.25rem;
+    border-top: 1px solid rgb(16 28 69 / 0.2);
+    max-width: 30rem;
+  }
+  .lexicon dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+  .lexicon__word { font-family: var(--serif); font-style: italic; font-size: var(--step-3); line-height: 1.1; color: var(--blau); }
+  .lexicon__gram { font-size: var(--step--1); color: var(--grafit); font-style: italic; }
+  .lexicon dd { margin: 0.35rem 0 0; font-family: var(--serif); font-size: 1.15rem; }
+  .lexicon dd.lexicon__note { font-family: var(--sans); font-size: var(--step--1); color: var(--grafit); margin-top: 0.75rem; }
+  .audiences { margin: 2.5rem 0 0; display: grid; gap: 1.5rem; }
+  .audiences div { border-left: 3px solid var(--blau); padding-left: 1.1rem; }
+  .audiences dt { font-weight: 700; }
+  .audiences dd { margin: 0.2rem 0 0; color: var(--grafit); max-width: 48ch; }
+  @media (min-width: 900px) {
+    .intro { grid-template-columns: 1fr 1fr; gap: 5rem; }
+  }
+
+  /* Services */
+  .services { background: var(--nebel); padding-block: clamp(4rem, 9vw, 7rem); }
+  .services__title { font-size: var(--step-3); margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+  .services__grid { display: grid; gap: 3rem clamp(2rem, 4vw, 4rem); }
+  .service {
+    display: flex; flex-direction: column; gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(16 28 69 / 0.25);
+  }
+  .service__name { font-size: var(--step-2); letter-spacing: -0.025em; }
+  .service__lead { color: var(--grafit); max-width: 34ch; }
+  .service__items { list-style: none; padding: 0; margin: 0; font-size: var(--step--1); line-height: 1.9; }
+  .service__link {
+    margin-top: auto; padding-top: 0.5rem;
+    color: var(--blau); font-weight: 600; text-underline-offset: 0.25em; align-self: flex-start;
+  }
+  .service__link:hover { text-decoration-thickness: 2px; }
+  @media (min-width: 900px) {
+    .services__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* Logins */
+  .login { background: var(--tinte); color: #fff; padding-block: clamp(4rem, 8vw, 6rem); }
+  .login__inner { display: grid; gap: 2.5rem; }
+  .login h2 { font-size: var(--step-3); max-width: 16ch; }
+  .login__text { margin-top: 1.25rem; color: rgb(255 255 255 / 0.75); max-width: 40ch; }
+  .login__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: rgb(255 255 255 / 0.15); border: 1px solid rgb(255 255 255 / 0.15); }
+  .login__list a {
+    display: grid; gap: 0.2rem; padding: 1.25rem 1.5rem;
+    background: var(--tinte); text-decoration: none;
+    transition: background-color 0.15s;
+  }
+  .login__list a:hover { background: var(--blau); }
+  .login__name { font-weight: 700; font-size: var(--step-1); }
+  .login__note { font-size: var(--step--1); color: rgb(255 255 255 / 0.7); }
+  @media (min-width: 900px) {
+    .login__inner { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .login__list { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Voices ticker (bottom of hero) */
+  .ticker { border-top: 1px solid rgb(255 255 255 / 0.18); padding-block: 1.75rem 2.25rem; }
+  .ticker__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .ticker h2 { font-size: var(--step--1); font-weight: 500; letter-spacing: 0; color: rgb(255 255 255 / 0.75); }
+  .ticker__toggle {
+    flex: none; font: 500 var(--step--1) / 1 var(--sans); color: #fff;
+    background: none; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 999px;
+    padding: 0.45rem 0.9rem; cursor: pointer;
+  }
+  .ticker__toggle:hover { border-color: #fff; }
+  .ticker__viewport {
+    margin-top: 1.25rem; overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
+  .ticker__track { display: flex; width: max-content; animation: ticker 80s linear infinite; }
+  .ticker__viewport:hover .ticker__track,
+  .ticker:focus-within .ticker__track,
+  .ticker.is-paused .ticker__track { animation-play-state: paused; }
+  @keyframes ticker { to { transform: translateX(-50%); } }
+  .ticker__list { list-style: none; margin: 0; padding: 0 1.5rem 0 0; display: flex; gap: 1.5rem; }
+  .voice {
+    width: min(80vw, 26rem);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+    padding-left: 1.25rem; border-left: 2px solid rgb(255 255 255 / 0.35);
+  }
+  .voice blockquote { margin: 0; }
+  .voice blockquote p { font-family: var(--serif); font-style: italic; font-size: 1.1rem; line-height: 1.5; }
+  .voice__who { font-size: var(--step--1); color: rgb(255 255 255 / 0.7); }
+  .voice__who strong { color: #fff; font-weight: 600; margin-right: 0.35em; }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker__toggle { display: none; }
+    .ticker__viewport { overflow-x: auto; mask-image: none; }
+    .ticker__list[aria-hidden] { display: none; }
+  }
+
+  /* Seal */
+  .seal {
+    display: grid; gap: 1rem;
+    padding-block: 2.5rem clamp(4rem, 8vw, 6rem);
+  }
+  .seal h2 { font-size: var(--step-2); }
+  .seal p { color: var(--grafit); max-width: 62ch; }
+  .seal a { color: var(--blau); font-weight: 600; }
+  @media (min-width: 900px) {
+    .seal { grid-template-columns: 1fr 1fr; gap: 5rem; }
+  }
+
+  /* Contact */
+  .contact { background: var(--blau); color: #fff; padding-block: clamp(4rem, 9vw, 7rem); }
+  .contact__inner { display: grid; gap: 3rem; }
+  .contact__motto { font-family: var(--serif); font-style: italic; font-size: var(--step-4); line-height: 1; letter-spacing: -0.02em; }
+  .contact h2 { font-size: var(--step-1); font-weight: 500; margin-top: 1.5rem; max-width: 30ch; letter-spacing: 0; color: rgb(255 255 255 / 0.85); }
+  .contact__person { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; }
+  .contact__face {
+    flex: none; width: 4.5rem; height: 4.5rem; border-radius: 50%;
+    background: var(--nebel) no-repeat 42% 6% / 190% auto;  /* image set inline (needs base path) */
+  }
+  .contact__person p { font-size: var(--step--1); line-height: 1.4; color: rgb(255 255 255 / 0.8); }
+  .contact__person strong { color: #fff; font-size: var(--step-0); }
+  .contact__card { display: grid; gap: 1.25rem; align-content: start; }
+  .contact address { font-style: normal; font-size: var(--step-1); line-height: 1.45; }
+  .contact__lines { font-size: var(--step-1); font-variant-numeric: tabular-nums; }
+  .contact__lines a { text-underline-offset: 0.25em; }
+  .contact__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+  @media (min-width: 900px) {
+    .contact__inner { grid-template-columns: 7fr 5fr; gap: 5rem; align-items: end; }
+  }
+
+  /* Footer */
+  .foot { background: var(--tinte); color: rgb(255 255 255 / 0.7); font-size: var(--step--1); }
+  .foot__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; }
+  .foot ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.5rem; }
+  .foot a:hover { color: #fff; }
+
+  /* Small screens */
+  @media (max-width: 760px) {
+    .top__bar { flex-wrap: wrap; row-gap: 0.75rem; }
+    .top nav { order: 3; width: 100%; }
+    .nav { margin: 0; gap: 1.25rem; font-size: var(--step--1); }
+    .top__tel { margin-left: auto; border: 0; padding: 0; }
+    .person-pick__face { width: 2.75rem; height: 2.75rem; }
+  }
+</style>

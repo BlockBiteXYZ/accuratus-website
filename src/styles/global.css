@@ -1,0 +1,81 @@
+:root {
+  --tinte: #101c45;
+  --blau: #2340b8;
+  --blau-tief: #1a2f8c;
+  --nebel: #e4eaf6;
+  --papier: #f8f9fb;
+  --grafit: #4a5370;
+  --signal: #f5d547;
+
+  --sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --serif: 'Source Serif 4 Variable', Georgia, serif;
+
+  /* modular scale, ratio 1.25 */
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.33rem;
+  --step-2: 1.66rem;
+  --step-3: clamp(1.8rem, 1.2rem + 2vw, 2.6rem);
+  --step-4: clamp(2.6rem, 1.4rem + 5vw, 5.4rem);
+
+  --wrap: 1280px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  color: var(--tinte);
+  background: var(--papier);
+  font-feature-settings: 'tnum' 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { line-height: 1.08; margin: 0; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.85em 1.4em;
+  font: 600 var(--step-0) / 1 var(--sans);
+  text-decoration: none;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  transition: background-color 0.15s, color 0.15s;
+}
+.btn--solid { background: #fff; color: var(--blau); border-color: #fff; }
+.btn--solid:hover { background: var(--signal); border-color: var(--signal); color: var(--tinte); }
+.btn--ghost { color: #fff; }
+.btn--ghost:hover { background: rgb(255 255 255 / 0.12); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
