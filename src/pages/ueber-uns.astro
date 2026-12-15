@@ -1,0 +1,134 @@
+---
+import Sub from '../layouts/Sub.astro';
+import { team } from '../data/team';
+import { voices } from '../data/voices';
+
+// Texts from https://accuratus-treuhand.ch/über-uns
+const values = ['zuverlässig', 'effizient', 'diskret', 'fachlich einwandfrei'];
+---
+<Sub
+  title="Das sind wir"
+  tagline="Seit mehr als 20 Jahren unterstützen wir unsere Kunden fair, zuverlässig und «akkurat»."
+  description="Firmengeschichte, Werte und Team der Accuratus-Treuhand GmbH in Zürich – gegründet 2001, Mitglied von TREUHAND|SUISSE."
+>
+  <section class="sec" aria-labelledby="history-title">
+    <div class="wrap split">
+      <h2 id="history-title">Firmengeschichte und Werte</h2>
+      <div class="prose">
+        <p class="prose__lead">
+          Accuratus-Treuhand GmbH wurde Ende 2001 gegründet. Ein Name für das Unternehmen war
+          schnell gefunden: «Accuratus» steht für unsere genaue, sorgfältige und ordentliche
+          Arbeitsweise.
+        </p>
+        <p>
+          Bei aller Sorgfalt suchen wir für unsere Kunden nach effizienten und digitalen
+          Lösungen. Wir sind sofort nach Mandatserteilung einsatzbereit und flexibel bezüglich
+          Einsatzzeiten.
+        </p>
+        <p>
+          Das stete Wachstum der Accuratus-Treuhand GmbH bestätigt uns und unseren Kurs. Viele
+          unserer Kunden begleiten wir seit vielen Jahren. Ein Beweis dafür, dass sich unser
+          persönliches Engagement für unsere Kunden auszahlt.
+        </p>
+        <p>
+          Wir sind Mitglied des Schweizerischen Treuhänderverbandes
+          <a href="https://www.treuhandsuisse.ch/" target="_blank" rel="noopener">TREUHAND|SUISSE</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="values-title">
+    <div class="wrap split">
+      <h2 id="values-title">Wir leben unsere Berufung</h2>
+      <div class="prose">
+        <p>
+          Unsere Mitarbeitenden verfügen über eidgenössisch anerkannte Fähigkeitsausweise und
+          bilden sich laufend weiter. Unser kleines, effizientes Team stellt im
+          Stellvertretungsfall die gleichbleibende Qualität unserer Arbeit sicher. So vermeiden
+          wir Know-how-Verluste und sorgen für Kontinuität bei Ihnen.
+        </p>
+        <p>Wir arbeiten:</p>
+        <ul class="values">
+          {values.map((v) => <li>{v}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tint" id="team" aria-labelledby="team-title">
+    <div class="wrap">
+      <h2 id="team-title">Unser Team</h2>
+      <div class="members">
+        {team.map((p) => (
+          <article class="member">
+            <div class="member__photo">
+              <img src={p.src} alt={`Porträt von ${p.name}`} width="350" height="376" loading="lazy" />
+            </div>
+            <div class="member__text">
+              <h3>{p.name}</h3>
+              <p class="member__role">{p.role}</p>
+              <ul class="member__creds">
+                {p.credentials.map((c) => <li>{c}</li>)}
+              </ul>
+              <figure class="member__motto">
+                <blockquote><p>«{p.motto}»</p></blockquote>
+                <figcaption>{p.mottoBy}</figcaption>
+              </figure>
+              {p.bio.map((b) => <p class="member__bio">{b}</p>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="voices-title">
+    <div class="wrap">
+      <h2 id="voices-title">Das sagen unsere Kundinnen und Kunden</h2>
+      <div class="facets">
+        {voices.map((q) => (
+          <figure class="pull pull--small">
+            <blockquote><p>«{q.quote}»</p></blockquote>
+            <figcaption><strong>{q.name}</strong> <a href={q.href} target="_blank" rel="noopener">{q.org}</a></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+</Sub>
+
+<style>
+  .values { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .values li {
+    margin: 0; padding: 0.35rem 0.9rem; border-radius: 999px;
+    background: var(--nebel); color: var(--tinte); font-weight: 600;
+  }
+
+  .members { display: grid; gap: clamp(3rem, 6vw, 4.5rem) clamp(2rem, 4vw, 4rem); margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .member { display: grid; gap: 1.5rem; align-content: start; }
+  .member__photo {
+    /* same crop as the homepage hero: drop the caption baked into the bottom of each cutout */
+    position: relative; aspect-ratio: 350 / 344; overflow: hidden;
+    background: #fff; border-radius: clamp(1rem, 2vw, 1.5rem);
+    max-width: 24rem;
+  }
+  .member__photo img {
+    position: absolute; left: 50%; top: 0;
+    height: calc(100% * 376 / 344); width: auto; max-width: none;
+    transform: translateX(-50%);
+  }
+  .member h3 { font-size: var(--step-2); letter-spacing: -0.03em; }
+  .member__role { margin-top: 0.25rem; font-weight: 600; color: var(--blau); }
+  .member__creds { list-style: none; padding: 0; margin: 0.75rem 0 0; font-size: var(--step--1); color: var(--grafit); line-height: 1.7; }
+  .member__motto { margin: 1.5rem 0 0; }
+  .member__motto blockquote { margin: 0; }
+  .member__motto p { font-family: var(--serif); font-style: italic; font-size: var(--step-1); line-height: 1.35; }
+  .member__motto figcaption { margin-top: 0.4rem; font-size: var(--step--1); color: var(--grafit); }
+  .member__bio { margin-top: 1rem; color: var(--grafit); max-width: 60ch; }
+  @media (min-width: 900px) {
+    .members { grid-template-columns: 1fr 1fr; }
+  }
+
+  .pull--small blockquote p { font-size: var(--step-1); }
+</style>

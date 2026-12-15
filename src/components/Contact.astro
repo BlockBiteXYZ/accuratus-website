@@ -1,0 +1,56 @@
+---
+import { team } from '../data/team';
+import { url } from '../lib/url';
+
+const theo = team[0];
+---
+<section class="contact" id="kontakt" aria-labelledby="contact-title">
+  <div class="wrap contact__inner">
+    <div class="contact__quote">
+      <p class="contact__motto">«Treue ist tätiges Vertrauen.»</p>
+      <h2 id="contact-title">Werden Sie tätig und nehmen Sie mit uns Kontakt auf.</h2>
+      <div class="contact__person">
+        <span class="contact__face" aria-hidden="true" style={`background-image:url('${theo.src}')`}></span>
+        <p><strong>{theo.name}</strong><br />{theo.role}</p>
+      </div>
+    </div>
+    <div class="contact__card">
+      <address>
+        <strong>Accuratus-Treuhand GmbH</strong><br />
+        Norastrasse 7<br />
+        Postfach<br />
+        8040 Zürich
+      </address>
+      <p class="contact__lines">
+        <a href="tel:+41444047016">044 404 70 16</a><br />
+        <a href="mailto:mail@accuratus-treuhand.ch">mail@accuratus-treuhand.ch</a>
+      </p>
+      <div class="contact__actions">
+        <a class="btn btn--solid" href="mailto:mail@accuratus-treuhand.ch">E-Mail schreiben</a>
+        <a class="btn btn--ghost" href={url('/kontakt/')}>Anfahrt und Zeiten</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact { background: var(--tinte); color: #fff; padding-block: clamp(4rem, 9vw, 7rem); }
+  .contact__inner { display: grid; gap: 3rem; }
+  .contact__motto { font-family: var(--serif); font-style: italic; font-size: var(--step-4); line-height: 1; letter-spacing: -0.02em; }
+  .contact h2 { font-size: var(--step-1); font-weight: 500; margin-top: 1.5rem; max-width: 30ch; letter-spacing: 0; color: rgb(255 255 255 / 0.85); }
+  .contact__person { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; }
+  .contact__face {
+    flex: none; width: 4.5rem; height: 4.5rem; border-radius: 50%;
+    background: var(--nebel) no-repeat 42% 6% / 190% auto;  /* image set inline (needs base path) */
+  }
+  .contact__person p { font-size: var(--step--1); line-height: 1.4; color: rgb(255 255 255 / 0.8); }
+  .contact__person strong { color: #fff; font-size: var(--step-0); }
+  .contact__card { display: grid; gap: 1.25rem; align-content: start; }
+  .contact address { font-style: normal; font-size: var(--step-1); line-height: 1.45; }
+  .contact__lines { font-size: var(--step-1); font-variant-numeric: tabular-nums; }
+  .contact__lines a { text-underline-offset: 0.25em; }
+  .contact__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+  @media (min-width: 900px) {
+    .contact__inner { grid-template-columns: 7fr 5fr; gap: 5rem; align-items: end; }
+  }
+</style>

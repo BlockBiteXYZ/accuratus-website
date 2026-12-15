@@ -1,0 +1,95 @@
+---
+import Sub from '../layouts/Sub.astro';
+
+// Texts from https://accuratus-treuhand.ch/finanz-und-rechnungswesen
+const facets = [
+  {
+    title: 'Ihre Bücher in unseren Händen',
+    text: 'Eine sauber geführte Buchhaltung ist zeitaufwändig. Denn es sind nicht nur Einnahmen und Ausgaben sowie die Mehrwertsteuer korrekt zu verbuchen, sondern auch steuer- und handelsrechtliche Vorschriften bei der Bilanzierung zu berücksichtigen.',
+  },
+  {
+    title: 'Unsere Ressourcen für Ihre Personaladministration',
+    text: 'Auch die Personaladministration nimmt viele personelle Ressourcen in Anspruch: Ein- und Austritte, Sozialversicherungen, Stammdatenpflege oder Lohnbuchhaltung sind einige Teilaufgaben.',
+  },
+  {
+    title: 'Wir geben Ihnen administrative Starthilfe',
+    text: 'Wer eine Firma neu gründet, geht in der Regel ein unternehmerisches Risiko ein. Mit der Unterstützung von Accuratus-Treuhand minimieren Sie dieses: Wir beraten Sie in allen Belangen der Firmengründung – von der Wahl der Rechtsform über den Handelsregistereintrag und den logischen Aufbau der Buchhaltung bis hin zur Sozialversicherungs- und Mehrwertsteuerberatung.',
+  },
+];
+const items = [
+  'Aufbau und Organisation von Buchhaltungen',
+  'Laufende oder periodisch nachgeführte Buchhaltung, auch mit unseren Abacus-Cloud-Lösungen',
+  'Unterstützung Ihrer eigenen Buchhaltung mit unserem breiten Wissen',
+  'Personaladministration (Lohnbuchhaltung, Sozialversicherungen, Quellensteuer)',
+  'Mehrwertsteuerberatung und Mehrwertsteuerabrechnung',
+  'Jahresabschlüsse mit steuerlichen Optimierungen',
+  'Unterstützung bei der Budgetierung',
+  'Flexible und kurzfristige Übernahme von Buchhaltungsaufgaben bei Personalengpässen',
+  'Beratung bei Unternehmensgründungen, -umwandlungen sowie bei der Wahl der optimalen Rechtsform',
+  'Optimierung bestehender Finanz-, Buchführungs- und Controlling-Prozesse',
+  'Unterstützung bei der Nachfolgeplanung',
+];
+---
+<Sub
+  title="Finanz- und Rechnungswesen"
+  tagline="Zählen Sie auf uns, wenn es um Ihre Zahlen geht."
+  description="Buchhaltung, Lohnadministration, MWST, Jahresabschluss und Gründungsberatung von der Accuratus-Treuhand GmbH in Zürich."
+>
+  <section class="sec" aria-labelledby="intro-title">
+    <div class="wrap split">
+      <h2 id="intro-title">Wir machen Ihr Leben als Unternehmer einfacher</h2>
+      <div class="prose">
+        <p class="prose__lead">
+          Ganz gleich, ob Sie Ihre Firma gerade erst gegründet haben oder schon jahrelang
+          erfolgreich damit sind: Die Herausforderungen im Finanz- und Rechnungswesen nehmen
+          nicht ab, sondern eher zu.
+        </p>
+        <p>Firmengründern greifen wir bei den ersten Schritten auf unbekanntem Unternehmer-Terrain unter die Arme:</p>
+        <ul>
+          <li>Welche buchhalterischen Vorschriften gilt es zu beachten?</li>
+          <li>Wann muss man Mehrwertsteuer zahlen?</li>
+          <li>Welche Sozialversicherungen sind abzuschliessen?</li>
+        </ul>
+        <p>Sobald Sie vom Einzelkämpfer zum Arbeitgeber werden, nimmt die Komplexität weiter zu:</p>
+        <ul>
+          <li>Welche Sozialversicherung deckt welche Bedürfnisse ab und welche braucht man?</li>
+          <li>Wie erstellt man korrekte Lohnabrechnungen?</li>
+          <li>Was gibt es für ausländische Mitarbeitende zu beachten?</li>
+        </ul>
+        <p>
+          Hat man diese Punkte im Griff, bleibt eine Frage auch nach vielen Jahren
+          Selbständigkeit relevant: Wie kann man den Jahresabschluss steuerlich möglichst
+          vorteilhaft gestalten, ohne die gesetzlichen Vorgaben zu verletzen?
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tint" aria-labelledby="support-title">
+    <div class="wrap">
+      <div class="split">
+        <h2 id="support-title">So unterstützen wir Sie</h2>
+        <p class="prose prose__lead">
+          Oft ist im Finanz- und Rechnungswesen die Angst gross, Fehler zu machen. Vor allem,
+          wenn Angestellte betroffen sind – zum Beispiel bei Lohnabrechnungen oder bei den
+          Sozialversicherungen. Accuratus-Treuhand kümmert sich schnell um Ihre Bedenken.
+        </p>
+      </div>
+      <div class="facets facets--3">
+        {facets.map((f) => (
+          <div>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="list-title">
+    <h2 id="list-title">Unsere Dienstleistungen im Finanz- und Rechnungswesen</h2>
+    <ul class="checklist">
+      {items.map((i) => <li>{i}</li>)}
+    </ul>
+  </section>
+</Sub>

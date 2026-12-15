@@ -1,0 +1,75 @@
+---
+import Sub from '../layouts/Sub.astro';
+import { voice } from '../data/voices';
+import { url } from '../lib/url';
+
+// Texts from https://accuratus-treuhand.ch/leistungen
+const services = [
+  {
+    title: 'Finanz- und Rechnungswesen',
+    href: url('/finanz-und-rechnungswesen/'),
+    text: [
+      'Eine sauber geführte Buchhaltung ist zeitaufwändig. Denn es sind nicht nur Einnahmen und Ausgaben sowie die Mehrwertsteuer korrekt zu verbuchen, sondern auch steuer- und handelsrechtliche Vorschriften bei der Bilanzierung zu berücksichtigen.',
+      'Wir sind für Sie da. Jetzt und auch als langfristiger Beratungspartner.',
+    ],
+    link: 'Mehr zu Finanz- und Rechnungswesen',
+  },
+  {
+    title: 'Steuerberatung',
+    href: url('/steuerberatung/'),
+    text: [
+      'Sehen Sie der nächsten Steuerrechnung mit gemischten Gefühlen entgegen? Schieben Sie die Steuererklärung so lange vor sich her, bis es fast zu spät ist? Möchten Sie Ihre Steuererklärung korrekt ausgefüllt wissen? Können Sie eine, zwei oder drei dieser Fragen mit «Ja» beantworten, dann sind Sie bei uns richtig.',
+      'Übergeben Sie Ihr Steuerdossier an uns Profis, Ärger und Stress bleiben Ihnen erspart. Wir vertreten Ihre Interessen fair, zuverlässig und korrekt.',
+    ],
+    link: 'Mehr zu Steuerberatung',
+  },
+  {
+    title: 'Online-/Web-Treuhand',
+    href: url('/online-web-treuhand/'),
+    text: [
+      'Wie kann ich meine Buchhaltung «digitalisieren» und wer unterstützt mich dabei?',
+      'Sie entscheiden, welche Aufgaben Sie selber übernehmen wollen, und haben immer und von überall Zugang zu Ihrer Buchhaltung.',
+    ],
+    link: 'Mehr zu Online-Treuhand',
+  },
+];
+const quotes = [voice('Beat Eschmann'), voice('Bea Ribaux')];
+---
+<Sub
+  title="Leistungen"
+  tagline="Dank unseren Treuhand-Dienstleistungen bleibt Ihnen der Kopf frei für die wichtigen Dinge."
+  description="Finanz- und Rechnungswesen, Steuerberatung und Online-/Web-Treuhand: die Dienstleistungen der Accuratus-Treuhand GmbH in Zürich."
+>
+  <section class="wrap sec" aria-label="Einleitung">
+    <div class="prose">
+      <p class="prose__lead">
+        Wir haben den strengen Blick – zumindest was Ihre Zahlen angeht. Im Finanz- und
+        Rechnungswesen ebenso wie bei der Steuerberatung. So funktioniert die Digitalisierung
+        auch bei Ihnen.
+      </p>
+    </div>
+  </section>
+
+  {services.map((s, i) => (
+    <section class:list={['sec', { 'sec--tint': i % 2 === 0 }]} aria-labelledby={`svc-${i}`}>
+      <div class="wrap split">
+        <h2 id={`svc-${i}`}>{s.title}</h2>
+        <div class="prose">
+          {s.text.map((t, j) => <p class:list={{ prose__lead: j === 0 }}>{t}</p>)}
+          <p><a href={s.href}>{s.link}</a></p>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap sec" aria-label="Kundenstimmen">
+    <div class="facets">
+      {quotes.map((q) => (
+        <figure class="pull">
+          <blockquote><p>«{q.quote}»</p></blockquote>
+          <figcaption><strong>{q.name}</strong> <a href={q.href} target="_blank" rel="noopener">{q.org}</a></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+</Sub>

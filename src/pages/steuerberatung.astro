@@ -1,0 +1,114 @@
+---
+import Sub from '../layouts/Sub.astro';
+import { voice } from '../data/voices';
+
+// Texts from https://accuratus-treuhand.ch/steuerberatung
+const facets = [
+  {
+    title: 'Unsicherheit',
+    text: 'Viele Menschen wissen nicht, ob sie zu viele Steuern zahlen und alle steuerlichen Abzüge geltend machen.',
+  },
+  {
+    title: 'Änderung der familiären Verhältnisse',
+    text: 'Heirat, Kinder, Trennung – jeder dieser Lebensabschnitte hat nicht nur auf Ihr Leben, sondern auch auf Ihre Steuererklärung Auswirkungen.',
+  },
+  {
+    title: 'Grundstückgewinnsteuer und Wohneigentum',
+    text: 'Der Kauf einer Wohnung oder eines Hauses beeinflusst Ihre steuerliche Situation ebenso wie der vorteilhafte Verkauf eines Grundstücks (Grundstückgewinnsteuer).',
+  },
+  {
+    title: 'Erbschaft',
+    text: 'Auch wenn niemand gerne an den Tod denkt: Es lohnt sich in steuerlicher Hinsicht, sich frühzeitig Gedanken zur Erbschaft zu machen, damit das Erbe möglichst ohne Abzüge bei den Erben ankommt.',
+  },
+  {
+    title: 'Fristen und Einsprachen',
+    text: 'Mit unserer Unterstützung verpassen Sie keine Fristen mehr. Wer mit der Einschätzung des zuständigen Steuerbeamten nicht einverstanden ist, dem helfen wir, dagegen vorzugehen.',
+  },
+];
+const items = [
+  'Steuerberatung für natürliche Personen',
+  'Steuerberatung für juristische Personen',
+  'Ausarbeitung sämtlicher Steuererklärungen für die Deutschschweiz inkl. Steuerausscheidungen und Steuerberechnungen',
+  'Steuervergleichsrechnungen und Steuerplanung',
+  'Kontrolle der Steuerrechnungen und Steuerveranlagungen',
+  'Ausarbeiten von Einsprachen',
+  'Steuervertretung vor Behörden',
+  'Abschlussberatung unter steuerlichen Aspekten',
+  'Mehrwertsteuerberatung',
+  'Straflose Selbstanzeigen',
+];
+const q = voice('Bea Ribaux');
+---
+<Sub
+  title="Steuerberatung"
+  tagline="Steuern zahlen, ja. Zu viele Steuern zahlen, nein."
+  description="Steuererklärungen, Steuerplanung, Einsprachen und Vertretung vor Behörden für Privatpersonen und Unternehmen – Accuratus-Treuhand GmbH, Zürich."
+>
+  <section class="sec" aria-labelledby="intro-title">
+    <div class="wrap split">
+      <h2 id="intro-title">Die Steuererklärung</h2>
+      <div class="prose">
+        <p class="prose__lead">
+          Verzweiflung, Überforderung, Wut – im besten Fall noch Langeweile oder resignierte
+          Ergebenheit sind Gefühle, die viele Menschen mit «Steuererklärung ausfüllen» in
+          Verbindung bringen.
+        </p>
+        <p>
+          Manch einer entstaubt lieber zum dritten Mal das Bücherregal, wechselt die Autoreifen
+          oder bügelt einen Berg Wäsche, als sich an die Steuererklärung zu setzen. Das muss
+          nicht sein: Denn es gibt Menschen, denen das Jonglieren mit Kinderfreibeträgen,
+          Kapitaleinkünften und Pendlerpauschalen Spass macht: uns.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tint" aria-labelledby="support-title">
+    <div class="wrap">
+      <div class="split">
+        <h2 id="support-title">So unterstützen wir Sie</h2>
+        <p class="prose prose__lead">
+          Die Steuererklärung in professionelle Hände zu geben, macht aus verschiedenen
+          Gründen Sinn.
+        </p>
+      </div>
+      <div class="facets facets--3">
+        {facets.map((f) => (
+          <div>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="list-title">
+    <div class="wrap">
+      <div class="split">
+        <h2 id="list-title">Unsere Dienstleistungen in der Steuerberatung</h2>
+        <div class="prose">
+          <p>
+            Im Rahmen der gesetzlichen Möglichkeiten optimieren wir Ihre Steuererklärung.
+            Selbstverständlich halten wir uns mit Weiterbildungen stets auf dem Laufenden über
+            die aktuelle Steuergesetzlage.
+          </p>
+          <p>
+            Unabhängig davon, mit welcher Steuerangelegenheit Sie zu uns kommen: Wir erledigen
+            sie termingerecht, kompetent und «akkurat».
+          </p>
+        </div>
+      </div>
+      <ul class="checklist">
+        {items.map((i) => <li>{i}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-label="Kundenstimme">
+    <figure class="pull">
+      <blockquote><p>«{q.quote}»</p></blockquote>
+      <figcaption><strong>{q.name}</strong> <a href={q.href} target="_blank" rel="noopener">{q.org}</a></figcaption>
+    </figure>
+  </section>
+</Sub>

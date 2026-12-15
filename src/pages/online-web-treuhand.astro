@@ -1,0 +1,96 @@
+---
+import Sub from '../layouts/Sub.astro';
+
+// Texts from https://accuratus-treuhand.ch/online-web-treuhand
+const items = [
+  'Einrichten der Software',
+  'Schulung der Mitarbeitenden',
+  'Unterstützung bei der Buchhaltung im Falle von Engpässen',
+  'MWST-Abrechnung erstellen und kontrollieren',
+  'Jahresabschluss erstellen',
+  'Auskunft bei diversen Fragen',
+];
+---
+<Sub
+  title="Online-/Web-Treuhand"
+  tagline="Sie entscheiden, welche Aufgaben Sie selber übernehmen – und haben immer und von überall Zugang zu Ihrer Buchhaltung."
+  description="Buchhaltung in der Cloud mit AbaWeb, AbaNinja und bexio: Einrichtung, Schulung und Begleitung durch die Accuratus-Treuhand GmbH in Zürich."
+>
+  <section class="sec" aria-labelledby="intro-title">
+    <div class="wrap split">
+      <h2 id="intro-title">Stressfrei in die Digitalisierung</h2>
+      <div class="prose">
+        <ul class="prose__lead">
+          <li>Möchten Sie Ihre Zahlen besser im Griff haben und jederzeit in Ihre Buchhaltung Einblick nehmen können?</li>
+          <li>Wollen Sie die Buchhaltung teilweise selber übernehmen?</li>
+          <li>Sind Sie es leid, durch Papierberge auf dem Schreibtisch die Übersicht zu verlieren, und hätten Sie die Rechnungen lieber eingescannt digital hinter der Buchung abgelegt?</li>
+        </ul>
+        <p>Dann ist eine Online-Buchhaltungssoftware die beste Lösung für Sie.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tint" aria-labelledby="support-title">
+    <div class="wrap">
+      <div class="split">
+        <h2 id="support-title">So unterstützen wir Sie</h2>
+        <div class="prose">
+          <p class="prose__lead">
+            Entscheiden Sie selbst, welches Abo und welche Programme Sie benötigen. Wir
+            begleiten Sie gerne beim Einstieg, richten die Software ein und stehen Ihnen für
+            die Schulung zur Seite.
+          </p>
+          <p>
+            Sie können komplett selbständig arbeiten und uns nur beim Jahresabschluss
+            hinzuziehen oder uns mit weiteren Aufgaben zu Ihrer Entlastung beauftragen. Unsere
+            Zusammenarbeit passen wir Ihren Wünschen und Bedürfnissen an.
+          </p>
+        </div>
+      </div>
+      <div class="facets facets--3">
+        <div>
+          <h3>AbaWeb</h3>
+          <p>
+            Als zertifizierter AbaWeb-Anbieter bieten wir Ihnen für Ihre Buchhaltung eine einfache
+            und sichere Cloud-Lösung an. Sie wählen flexibel Ihr Abo und haben jederzeit Zugriff
+            auf Ihre Daten. Mit AbaWeb lassen sich viele weitere Programme von Abacus verknüpfen,
+            etwa «AbaNinja» für Auftragsabwicklung und Fakturierung, die Lohnbuchhaltung
+            «AbaSalary» oder die App «AbaClik» für die automatische Erfassung und Verbuchung von
+            Rechnungen und Spesen.
+          </p>
+          <p>
+            Sind Sie bereits bei AbaWeb, ist ein Übertrag einfach und unkompliziert. Eine
+            Zugangsberechtigung auf Ihr Portal gibt uns direkt Einblick in Ihre Buchhaltung.
+            So können wir Sie bei Fragen optimal unterstützen.
+          </p>
+          <p><a href="https://www.abaweb.ch" target="_blank" rel="noopener">abaweb.ch</a></p>
+        </div>
+        <div>
+          <h3>bexio</h3>
+          <p>
+            bexio ist eine cloudbasierte Business-Software für Start-ups, KMU und Selbstständige.
+            Alle Arbeitsschritte Ihres Unternehmens sind in einem Programm zusammengefasst: vom
+            Offertwesen bis zum Mahnwesen, inklusive Finanz- und Lohnbuchhaltung.
+          </p>
+          <p>
+            Durch offene Schnittstellen lassen sich Fremdprogramme oder Webshops rasch
+            integrieren. Die Daten werden auf den Servern von bexio gespeichert. Als bexio Gold
+            Partner unterstützen wir Sie gerne beim Einstieg und der Weiterführung.
+          </p>
+          <p><a href="https://www.bexio.com" target="_blank" rel="noopener">bexio.com</a></p>
+        </div>
+        <div>
+          <h3>Weitere Software</h3>
+          <p>Auf Wunsch unterstützen wir Sie auch bei anderen Softwarelösungen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="list-title">
+    <h2 id="list-title">Unsere Dienstleistungen rund ums Online-Portal</h2>
+    <ul class="checklist">
+      {items.map((i) => <li>{i}</li>)}
+    </ul>
+  </section>
+</Sub>

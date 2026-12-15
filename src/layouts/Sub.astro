@@ -1,0 +1,31 @@
+---
+import Base from './Base.astro';
+import Contact from '../components/Contact.astro';
+import '../styles/sub.css';
+
+// Used directly by .astro pages and as the `layout` of Markdown pages (props arrive as `frontmatter`).
+interface Props {
+  title?: string;
+  tagline?: string;
+  description?: string;
+  contact?: boolean;
+  frontmatter?: { title: string; tagline?: string; description: string };
+}
+const fm = Astro.props.frontmatter;
+const title = Astro.props.title ?? fm!.title;
+const tagline = Astro.props.tagline ?? fm?.tagline;
+const description = Astro.props.description ?? fm!.description;
+const contact = Astro.props.contact ?? !fm;
+---
+<Base title={`${title} · Accuratus-Treuhand GmbH`} description={description}>
+  <header class="ph">
+    <div class="wrap">
+      <h1>{title}</h1>
+      {tagline && <p class="ph__tagline">{tagline}</p>}
+    </div>
+  </header>
+
+  {fm ? <article class="wrap sec legal"><slot /></article> : <slot />}
+
+  {contact && <Contact />}
+</Base>

@@ -1,0 +1,99 @@
+---
+import Sub from '../layouts/Sub.astro';
+
+// Texts from https://accuratus-treuhand.ch/kontakt
+const maps = 'https://www.google.ch/maps/search/Accuratus-Treuhand+GmbH,+Norastrasse+7,+Z%C3%BCrich';
+---
+<Sub
+  title="Kontakt"
+  tagline="Wir freuen uns auf Ihre Kontaktaufnahme."
+  description="Adresse, Telefonzeiten und Anfahrt der Accuratus-Treuhand GmbH, Norastrasse 7, Zürich."
+  contact={false}
+>
+  <section class="sec" aria-labelledby="reach-title">
+    <div class="wrap split">
+      <div class="prose">
+        <h2 id="reach-title">Ihr Kontakt zu uns</h2>
+        <p class="prose__lead">
+          Sie sind nur eine E-Mail, einen Anruf oder einen Besuch von uns entfernt. Gerne
+          erläutern wir Ihnen in einem unverbindlichen Kennenlerngespräch unsere
+          Treuhand-Dienstleistungen, klären Ihre Bedürfnisse ab und erstellen eine Offerte für
+          Ihren Auftrag.
+        </p>
+        <p>
+          Unsere langjährige Erfahrung als Treuhänder in Zürich und Kunden aus vielen Branchen
+          ermöglichen es uns, Ihnen massgeschneiderte Lösungen anzubieten. Unsere Arbeitsweise
+          ist unkompliziert, effizient und gleichzeitig äusserst sorgfältig.
+        </p>
+      </div>
+
+      <div class="card">
+        <address>
+          <strong>Accuratus-Treuhand GmbH</strong><br />
+          Norastrasse 7<br />
+          Postfach<br />
+          8040 Zürich
+        </address>
+        <p class="card__lines">
+          <a href="tel:+41444047016">044 404 70 16</a><br />
+          <a href="mailto:mail@accuratus-treuhand.ch">mail@accuratus-treuhand.ch</a>
+        </p>
+        <div>
+          <h3>Telefonzeiten</h3>
+          <p>Montag bis Freitag<br />08:00–12:00 und 13:00–17:00 Uhr</p>
+          <p class="card__note">E-Mails können Sie uns jederzeit senden. Wir melden uns schnellstmöglich bei Ihnen.</p>
+        </div>
+        <div class="card__actions">
+          <a class="btn btn--solid" href="mailto:mail@accuratus-treuhand.ch?subject=Erstgespr%C3%A4ch">E-Mail schreiben</a>
+          <a class="btn btn--ghost" href="tel:+41444047016">Anrufen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tint" aria-labelledby="route-title">
+    <div class="wrap">
+      <div class="split">
+        <h2 id="route-title">So finden Sie uns</h2>
+        <p class="prose__lead">Unser Büro ist ideal im Herzen von Zürich gelegen.</p>
+      </div>
+      <div class="facets">
+        <div>
+          <h3>Mit dem ÖV</h3>
+          <p>
+            Nehmen Sie die Tramlinien 2 und 3 oder die Buslinien 33, 72 und 83 bis zum
+            Albisriederplatz. Von dort aus sind Sie zu Fuss in 5 Minuten bei uns.
+          </p>
+        </div>
+        <div>
+          <h3>Mit dem Auto</h3>
+          <p>
+            Rund um unser Büro gibt es ausreichend kostenpflichtige Parkplätze und Parkplätze
+            in der blauen Zone. Im Parkhaus (Einfahrt via Bienenstrasse) befindet sich im 3. UG
+            ein direkter Zugang zur Norastrasse 7.
+          </p>
+        </div>
+      </div>
+      <p class="route__map"><a href={maps} target="_blank" rel="noopener">Auf Google Maps öffnen</a></p>
+    </div>
+  </section>
+</Sub>
+
+<style>
+  .card {
+    display: grid; gap: 1.5rem; align-content: start;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background: var(--tinte); color: #fff;
+    border-radius: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .card address { font-style: normal; font-size: var(--step-1); line-height: 1.45; }
+  .card__lines { font-size: var(--step-1); font-variant-numeric: tabular-nums; }
+  .card__lines a { text-underline-offset: 0.25em; }
+  .card h3 { font-size: var(--step-0); }
+  .card p { color: rgb(255 255 255 / 0.85); }
+  .card h3 + p { margin-top: 0.35rem; font-variant-numeric: tabular-nums; }
+  .card__note { margin-top: 0.5rem; font-size: var(--step--1); }
+  .card__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .route__map { margin-top: 2rem; }
+  .route__map a { color: var(--blau); font-weight: 600; text-underline-offset: 0.25em; }
+</style>

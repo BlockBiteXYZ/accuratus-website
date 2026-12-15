@@ -1,16 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
+import { team } from '../data/team';
+import { voices } from '../data/voices';
+import { url } from '../lib/url';
 
-// Cutouts from the old site; their bottom ~30px holds a baked-in caption that CSS crops away.
-// `face` = background-position that centres the face in a round avatar (see .person-pick__face).
-// Site lives under a sub-path on GitHub Pages, so prefix public assets and internal links.
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const team = [
-  { name: 'Theo Herger', role: 'Geschäftsführer', src: `${base}/team/theo-header-slider.png`, face: '35% 14%' },
-  { name: 'Andrea Jenzer', role: 'Mandatsleiterin', src: `${base}/team/andrea-header-slider.png`, face: '41% 30%' },
-  { name: 'Rupa Herger', role: 'HR-Spezialistin', src: `${base}/team/rupa-header-slider.png`, face: '35% 4%' },
-  { name: 'Kerstin Möri', role: 'Mandatsleiterin', src: `${base}/team/kerstin-moeri-header-slider.png`, face: '50% 12%' },
-];
+// The hero caption is a single nowrap line, so use the short form of long names.
+const people = team.map((p) => ({ ...p, name: 'short' in p ? p.short : p.name }));
 
 const audiences = [
   { who: 'Privatpersonen', what: 'Steuererklärung, Liegenschaften, Vorsorge und Vermögen – einmalig oder jedes Jahr.' },
@@ -20,21 +16,21 @@ const audiences = [
 
 const services = [
   {
-    id: 'rechnungswesen',
+    href: url('/finanz-und-rechnungswesen/'),
     title: 'Finanz- und Rechnungswesen',
     lead: 'Bei Buchhaltung, Lohn und MWST Unterstützung gesucht? Das ist unsere Kernkompetenz.',
     items: ['Buchführung', 'Lohnbuchhaltung', 'MWST-Abrechnung', 'Jahresabschluss'],
     link: 'Mehr zu Finanz- und Rechnungswesen',
   },
   {
-    id: 'steuern',
+    href: url('/steuerberatung/'),
     title: 'Steuerberatung',
     lead: 'Machen Sie in Sachen Steuern keine Experimente. Wir kennen uns aus.',
     items: ['Steuererklärungen', 'Vertretung gegenüber den Behörden'],
     link: 'Mehr zu Steuerberatung',
   },
   {
-    id: 'online',
+    href: url('/online-web-treuhand/'),
     title: 'Online-/Web-Treuhand',
     lead: 'Buchhaltungssoftware in der Cloud nutzen. Einfach gemacht.',
     items: ['Abacus (AbaWeb)', 'AbaNinja', 'bexio'],
@@ -48,60 +44,12 @@ const logins = [
   { name: 'bexio', note: 'Business-Software für KMU', href: 'https://office.bexio.com/' },
   { name: 'Live Support', note: 'Fernwartung mit uns starten', href: 'https://www.islonline.com/ch/de/join/' },
 ];
-
-const voices = [
-  {
-    quote: 'Als Steinbildhauer sind Zahlen nicht so meine Stärke. Aus diesem Grund bin ich froh, dass Accuratus für mich seit mehr als 6 Jahren die gesamte Buchhaltung erledigt.',
-    name: 'Beat Eschmann',
-    org: 'Bildhaueratelier Beat Eschmann GmbH',
-  },
-  {
-    quote: 'Theo Herger und sein Team begleiten unser Geschäft seit der Gründung. Es ist beruhigend, einen pflichtbewussten Treuhand-Partner an seiner Seite zu wissen.',
-    name: 'suter plus GmbH',
-    org: 'Architekturbüro',
-  },
-  {
-    quote: 'Als Startup-Unternehmen gibt es so vieles, woran zu denken ist. Mit Herrn Herger und seinem Team habe ich einen Vertrauenspartner gefunden.',
-    name: 'Katia Corino',
-    org: 'Corino GmbH',
-  },
-  {
-    quote: 'Geldangelegenheiten & Treuhand sind Vertrauenssache – und mein Vertrauen hat Herr Herger bereits beim ersten Kontakt gewonnen.',
-    name: 'Maurizio Tondolo',
-    org: 'tondolo one gmbh',
-  },
-  {
-    quote: 'Dank Theo Herger und seiner Accuratus-Treuhand kann ich mich auf mein Kerngeschäft konzentrieren – im Wissen, dass Buchhaltung und Steuern jeder Prüfung standhalten.',
-    name: 'Sunconnect GmbH',
-    org: 'Solaranlagen',
-  },
-];
 ---
 <Base
   title="Accuratus-Treuhand GmbH · Treuhand in Zürich"
   description="Finanz- und Rechnungswesen, Steuerberatung und Online-Treuhand in Zürich. Seit 2001 für Privatpersonen, Selbstständige und KMU."
 >
-  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-
-  <header class="top">
-    <div class="wrap top__bar">
-      <a class="mark" href={`${base}/`} aria-label="Accuratus-Treuhand, Startseite">
-        <span class="mark__a">accuratus</span><span class="mark__t">treuhand</span>
-      </a>
-      <nav aria-label="Hauptnavigation">
-        <ul class="nav">
-          <li><a href="#leistungen">Leistungen</a></li>
-          <li><a href="#team">Über uns</a></li>
-          <li><a href="#login">Kundenlogin</a></li>
-          <li><a href="#kontakt">Kontakt</a></li>
-        </ul>
-      </nav>
-      <a class="top__tel" href="tel:+41444047016">044 404 70 16</a>
-    </div>
-  </header>
-
-  <main id="inhalt">
-    <!-- Hero: the one loud moment -->
+    <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero__inner">
         <div class="hero__copy">
@@ -119,7 +67,7 @@ const voices = [
 
         <div class="people" id="team">
           <div class="people__frame">
-            {team.map((p, i) => (
+            {people.map((p, i) => (
               <div class="people__slide" data-active={i === 0 ? '' : undefined}>
                 <img src={p.src} alt="" width="350" height="376" loading="eager" />
               </div>
@@ -127,11 +75,11 @@ const voices = [
           </div>
           <div class="people__side">
           <p class="people__caption" aria-live="polite">
-            <strong>{team[0].name}</strong>
-            <span>{team[0].role}</span>
+            <strong>{people[0].name}</strong>
+            <span>{people[0].role}</span>
           </p>
           <div class="people__pick" role="group" aria-label="Team-Mitglied anzeigen">
-            {team.map((p, i) => (
+            {people.map((p, i) => (
               <button
                 class="person-pick"
                 type="button"
@@ -158,7 +106,7 @@ const voices = [
               <ul class="ticker__list" aria-hidden={dup ? 'true' : undefined}>
                 {voices.map((v) => (
                   <li class="voice">
-                    <blockquote><p>«{v.quote}»</p></blockquote>
+                    <blockquote><p>«{v.short}»</p></blockquote>
                     <p class="voice__who"><strong>{v.name}</strong> {v.org}</p>
                   </li>
                 ))}
@@ -202,13 +150,13 @@ const voices = [
         <h2 id="services-title" class="services__title">Was wir für Sie übernehmen</h2>
         <div class="services__grid">
           {services.map((s) => (
-            <article class="service" id={s.id}>
+            <article class="service">
               <h3 class="service__name">{s.title}</h3>
               <p class="service__lead">{s.lead}</p>
               <ul class="service__items">
                 {s.items.map((i) => <li>{i}</li>)}
               </ul>
-              <a class="service__link" href={`#${s.id}`}>{s.link}</a>
+              <a class="service__link" href={s.href}>{s.link}</a>
             </article>
           ))}
         </div>
@@ -244,51 +192,12 @@ const voices = [
       <p>
         Accuratus-Treuhand ist Mitglied von
         <a href="https://www.treuhandsuisse.ch/" target="_blank" rel="noopener">TREUHAND|SUISSE</a>,
-        dem Schweizerischen Treuhänderverband, und zertifizierter Partner von bexio (Gold),
-        Abacus AbaWeb und AbaNinja.
+        dem Schweizerischen Treuhänderverband, bexio Gold Partner und zertifizierter
+        AbaWeb-Anbieter.
       </p>
     </section>
 
-    <!-- Contact -->
-    <section class="contact" id="kontakt" aria-labelledby="contact-title">
-      <div class="wrap contact__inner">
-        <div class="contact__quote">
-          <p class="contact__motto">«Treue ist tätiges Vertrauen.»</p>
-          <h2 id="contact-title">Werden Sie tätig und nehmen Sie mit uns Kontakt auf.</h2>
-          <div class="contact__person">
-            <span class="contact__face" aria-hidden="true" style={`background-image:url('${team[0].src}')`}></span>
-            <p><strong>Theo Herger</strong><br />Geschäftsführer</p>
-          </div>
-        </div>
-        <div class="contact__card">
-          <address>
-            <strong>Accuratus-Treuhand GmbH</strong><br />
-            Norastrasse 7<br />
-            Postfach<br />
-            8040 Zürich
-          </address>
-          <p class="contact__lines">
-            <a href="tel:+41444047016">044 404 70 16</a><br />
-            <a href="mailto:mail@accuratus-treuhand.ch">mail@accuratus-treuhand.ch</a>
-          </p>
-          <div class="contact__actions">
-            <a class="btn btn--solid" href="mailto:mail@accuratus-treuhand.ch">E-Mail schreiben</a>
-            <a class="btn btn--ghost" href="https://www.google.ch/maps/search/Accuratus-Treuhand+GmbH,+Norastrasse+7,+Z%C3%BCrich" target="_blank" rel="noopener">Auf der Karte zeigen</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="wrap foot__inner">
-      <p>© 2026 Accuratus-Treuhand GmbH</p>
-      <ul>
-        <li><a href={`${base}/impressum`}>Impressum</a></li>
-        <li><a href={`${base}/datenschutz`}>Datenschutzerklärung</a></li>
-      </ul>
-    </div>
-  </footer>
+    <Contact />
 </Base>
 
 <script>
@@ -337,27 +246,6 @@ const voices = [
 </script>
 
 <style>
-  .skip {
-    position: absolute; left: 1rem; top: -4rem; z-index: 10;
-    background: var(--signal); color: var(--tinte); padding: 0.6rem 1rem; font-weight: 600;
-  }
-  .skip:focus { top: 1rem; }
-
-  /* Header */
-  .top { background: var(--papier); color: var(--tinte); }
-  .top__bar {
-    display: flex; align-items: center; gap: 2rem;
-    padding-block: 1.1rem;
-    border-bottom: 1px solid rgb(16 28 69 / 0.12);
-  }
-  .mark { text-decoration: none; font-size: 1.35rem; letter-spacing: -0.03em; line-height: 1; }
-  .mark__a { font-weight: 800; color: var(--blau); }
-  .mark__t { font-weight: 400; opacity: 0.75; margin-left: 0.2em; }
-  .nav { display: flex; gap: 1.75rem; list-style: none; margin: 0 0 0 auto; padding: 0; }
-  .nav a, .top__tel { text-decoration: none; font-weight: 500; }
-  .nav a:hover, .top__tel:hover { text-decoration: underline; text-underline-offset: 0.3em; }
-  .top__tel { white-space: nowrap; font-variant-numeric: tabular-nums; padding-left: 1.75rem; border-left: 1px solid rgb(16 28 69 / 0.2); }
-
   /* Hero: light ground, blue kept for accents only (client found full blue overwhelming) */
   .hero { background: var(--papier); color: var(--tinte); overflow: hidden; }
   .hero .btn--solid { background: var(--blau); border-color: var(--blau); color: #fff; }
@@ -563,39 +451,7 @@ const voices = [
     .seal { grid-template-columns: 1fr 1fr; gap: 5rem; }
   }
 
-  /* Contact */
-  .contact { background: var(--tinte); color: #fff; padding-block: clamp(4rem, 9vw, 7rem); }
-  .contact__inner { display: grid; gap: 3rem; }
-  .contact__motto { font-family: var(--serif); font-style: italic; font-size: var(--step-4); line-height: 1; letter-spacing: -0.02em; }
-  .contact h2 { font-size: var(--step-1); font-weight: 500; margin-top: 1.5rem; max-width: 30ch; letter-spacing: 0; color: rgb(255 255 255 / 0.85); }
-  .contact__person { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; }
-  .contact__face {
-    flex: none; width: 4.5rem; height: 4.5rem; border-radius: 50%;
-    background: var(--nebel) no-repeat 42% 6% / 190% auto;  /* image set inline (needs base path) */
-  }
-  .contact__person p { font-size: var(--step--1); line-height: 1.4; color: rgb(255 255 255 / 0.8); }
-  .contact__person strong { color: #fff; font-size: var(--step-0); }
-  .contact__card { display: grid; gap: 1.25rem; align-content: start; }
-  .contact address { font-style: normal; font-size: var(--step-1); line-height: 1.45; }
-  .contact__lines { font-size: var(--step-1); font-variant-numeric: tabular-nums; }
-  .contact__lines a { text-underline-offset: 0.25em; }
-  .contact__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
-  @media (min-width: 900px) {
-    .contact__inner { grid-template-columns: 7fr 5fr; gap: 5rem; align-items: end; }
-  }
-
-  /* Footer */
-  .foot { background: var(--tinte); color: rgb(255 255 255 / 0.7); font-size: var(--step--1); border-top: 1px solid rgb(255 255 255 / 0.12); }
-  .foot__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; }
-  .foot ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.5rem; }
-  .foot a:hover { color: #fff; }
-
-  /* Small screens */
   @media (max-width: 760px) {
-    .top__bar { flex-wrap: wrap; row-gap: 0.75rem; }
-    .top nav { order: 3; width: 100%; }
-    .nav { margin: 0; gap: 1.25rem; font-size: var(--step--1); }
-    .top__tel { margin-left: auto; border: 0; padding: 0; }
     .person-pick__face { width: 2.75rem; height: 2.75rem; }
   }
 </style>

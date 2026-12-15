@@ -1,0 +1,66 @@
+/* Building blocks shared by the subpages (global: page markup is slotted into the layout). */
+
+/* Page head */
+.ph { padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 4rem); }
+.ph h1 {
+  font-size: var(--step-4); font-weight: 800; letter-spacing: -0.045em; line-height: 0.95; max-width: 16ch;
+  hyphens: auto; overflow-wrap: break-word;  /* long German compounds (Datenschutzerklärung) on phones */
+}
+.ph__tagline {
+  margin-top: 1.5rem; max-width: 30ch;
+  font-family: var(--serif); font-style: italic; font-size: var(--step-2); line-height: 1.25;
+  color: var(--grafit);
+}
+
+/* Sections */
+.sec { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.sec--tint { background: var(--nebel); }
+.sec:not(.sec--tint) + .sec:not(.sec--tint) { padding-top: 0; }
+.sec h2 { font-size: var(--step-3); max-width: 20ch; }
+
+/* Heading left, text right */
+.split { display: grid; gap: 1.5rem 5rem; }
+@media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; } }
+
+.prose { max-width: 60ch; }
+.prose > * + * { margin-top: 1.1rem; }
+.prose p { color: var(--grafit); }
+.prose__lead, .prose .prose__lead { font-size: var(--step-1); line-height: 1.5; color: var(--tinte); }
+.prose h3 { font-size: var(--step-1); margin-top: 2rem; }
+.prose ul { padding-left: 1.2rem; color: var(--grafit); }
+.prose li + li { margin-top: 0.4rem; }
+.prose li::marker { color: var(--blau); }
+.prose a { color: var(--blau); font-weight: 600; text-underline-offset: 0.2em; }
+
+/* Topics: short heading + paragraph, top rule */
+.facets { display: grid; gap: 2.5rem clamp(2rem, 4vw, 4rem); margin-top: clamp(2rem, 5vw, 3.5rem); }
+.facets > div { padding-top: 1.25rem; border-top: 1px solid rgb(16 28 69 / 0.25); }
+.facets h3 { font-size: var(--step-1); letter-spacing: -0.02em; }
+.facets p { margin-top: 0.75rem; color: var(--grafit); }
+@media (min-width: 760px) { .facets { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .facets--3 { grid-template-columns: repeat(3, 1fr); } }
+
+/* Service list: two columns of ruled lines */
+.checklist { list-style: none; margin: clamp(2rem, 5vw, 3rem) 0 0; padding: 0; display: grid; column-gap: clamp(2rem, 4vw, 4rem); }
+.checklist li { padding: 0.9rem 0; border-top: 1px solid rgb(16 28 69 / 0.18); }
+@media (min-width: 760px) { .checklist { grid-template-columns: 1fr 1fr; } }
+
+/* Testimonial */
+.pull { margin: 0; max-width: 46rem; }
+.pull blockquote { margin: 0; }
+.pull blockquote p {
+  font-family: var(--serif); font-style: italic; font-size: var(--step-2); line-height: 1.35;
+  text-indent: -0.4em;  /* hang the opening guillemet */
+}
+.pull figcaption { margin-top: 1.25rem; font-size: var(--step--1); color: var(--grafit); }
+.pull figcaption strong { color: var(--tinte); margin-right: 0.35em; }
+.pull figcaption a { color: inherit; }
+
+/* Legal text (Markdown) */
+.legal { max-width: 70ch; }
+.legal h2 { font-size: var(--step-1); max-width: none; margin-top: 2.5rem; }
+.legal h3 { font-size: var(--step-0); margin-top: 1.75rem; }
+.legal p, .legal ul { margin: 0.9rem 0 0; color: var(--grafit); }
+.legal ul { padding-left: 1.2rem; }
+.legal li + li { margin-top: 0.35rem; }
+.legal a { color: var(--blau); overflow-wrap: anywhere; }

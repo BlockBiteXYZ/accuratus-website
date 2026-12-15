@@ -2,12 +2,27 @@
 import '@fontsource-variable/schibsted-grotesk';
 import '@fontsource-variable/source-serif-4/wght-italic.css';
 import '../styles/global.css';
+import { url } from '../lib/url';
 
 interface Props {
   title: string;
   description: string;
 }
 const { title, description } = Astro.props;
+
+const nav = [
+  { label: 'Leistungen', href: url('/leistungen/') },
+  { label: 'Über uns', href: url('/ueber-uns/') },
+  { label: 'Kontakt', href: url('/kontakt/') },
+];
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path.startsWith(href);
+
+const services = [
+  { label: 'Finanz- und Rechnungswesen', href: url('/finanz-und-rechnungswesen/') },
+  { label: 'Steuerberatung', href: url('/steuerberatung/') },
+  { label: 'Online-/Web-Treuhand', href: url('/online-web-treuhand/') },
+];
 ---
 <!doctype html>
 <html lang="de-CH">
@@ -18,6 +33,115 @@ const { title, description } = Astro.props;
     <meta name="description" content={description} />
   </head>
   <body>
-    <slot />
+    <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+    <header class="top">
+      <div class="wrap top__bar">
+        <a class="mark" href={url('/')} aria-label="Accuratus-Treuhand, Startseite">
+          <span class="mark__a">accuratus</span><span class="mark__t">treuhand</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+          <ul class="nav">
+            {nav.map((n) => (
+              <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <a class="top__tel" href="tel:+41444047016">044 404 70 16</a>
+        <a class="top__support" href="https://www.islonline.com/ch/de/join/" target="_blank" rel="noopener">Live Support</a>
+      </div>
+    </header>
+
+    <main id="inhalt">
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot__grid">
+        <address>
+          <strong>Accuratus-Treuhand GmbH</strong><br />
+          Norastrasse 7, Postfach<br />
+          8040 Zürich<br />
+          <a href="tel:+41444047016">044 404 70 16</a><br />
+          <a href="mailto:mail@accuratus-treuhand.ch">mail@accuratus-treuhand.ch</a>
+        </address>
+        <nav aria-label="Leistungen">
+          <ul>
+            <li><a href={url('/leistungen/')}>Leistungen</a></li>
+            {services.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+          </ul>
+        </nav>
+        <nav aria-label="Unternehmen">
+          <ul>
+            <li><a href={url('/ueber-uns/')}>Über uns</a></li>
+            <li><a href={url('/ueber-uns/#team')}>Das Team</a></li>
+            <li><a href={url('/kontakt/')}>Kontakt</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="wrap foot__base">
+        <p>© 2026 Accuratus-Treuhand GmbH</p>
+        <ul>
+          <li><a href={url('/impressum/')}>Impressum</a></li>
+          <li><a href={url('/datenschutz/')}>Datenschutzerklärung</a></li>
+        </ul>
+      </div>
+    </footer>
   </body>
 </html>
+
+<style>
+  .skip {
+    position: absolute; left: 1rem; top: -4rem; z-index: 10;
+    background: var(--signal); color: var(--tinte); padding: 0.6rem 1rem; font-weight: 600;
+  }
+  .skip:focus { top: 1rem; }
+
+  /* Header */
+  .top { background: var(--papier); color: var(--tinte); }
+  .top__bar {
+    display: flex; align-items: center; gap: 2rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid rgb(16 28 69 / 0.12);
+  }
+  .mark { text-decoration: none; font-size: 1.35rem; letter-spacing: -0.03em; line-height: 1; }
+  .mark__a { font-weight: 800; color: var(--blau); }
+  .mark__t { font-weight: 400; opacity: 0.75; margin-left: 0.2em; }
+  .nav { display: flex; gap: 1.75rem; list-style: none; margin: 0 0 0 auto; padding: 0; }
+  .nav a, .top__tel { text-decoration: none; font-weight: 500; }
+  .nav a:hover, .top__tel:hover, .nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.3em; }
+  .nav a[aria-current] { text-decoration-color: var(--blau); text-decoration-thickness: 2px; }
+  .top__tel { white-space: nowrap; font-variant-numeric: tabular-nums; padding-left: 1.75rem; border-left: 1px solid rgb(16 28 69 / 0.2); }
+  .top__support {
+    white-space: nowrap; text-decoration: none; font-weight: 600; font-size: var(--step--1);
+    padding: 0.55rem 1rem; border-radius: 999px;
+    background: var(--blau); color: #fff;
+    transition: background-color 0.15s;
+  }
+  .top__support:hover { background: var(--blau-tief); }
+
+  /* Footer */
+  .foot { background: var(--tinte); color: rgb(255 255 255 / 0.7); font-size: var(--step--1); border-top: 1px solid rgb(255 255 255 / 0.12); }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: #fff; text-decoration: underline; text-underline-offset: 0.25em; }
+  .foot ul { list-style: none; margin: 0; padding: 0; }
+  .foot__grid { display: grid; gap: 2rem; padding-block: 3rem 2.5rem; line-height: 1.9; }
+  .foot address { font-style: normal; }
+  .foot address strong { color: #fff; }
+  .foot__base {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+    padding-block: 1.25rem 1.5rem; border-top: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .foot__base ul { display: flex; gap: 1.5rem; }
+  @media (min-width: 760px) {
+    .foot__grid { grid-template-columns: 2fr 1fr 1fr; }
+  }
+
+  @media (max-width: 760px) {
+    .top__bar { flex-wrap: wrap; row-gap: 0.75rem; }
+    .top nav { order: 3; width: 100%; }
+    .nav { margin: 0; gap: 1.25rem; font-size: var(--step--1); }
+    .top__bar { column-gap: 1rem; }
+    .top__tel { margin-left: auto; border: 0; padding: 0; }
+  }
+</style>
